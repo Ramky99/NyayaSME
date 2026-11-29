@@ -88,10 +88,57 @@ using (public.has_org_role(id, array['owner','admin'])) with check (public.has_o
 
 drop policy if exists "Members can read organization memberships" on public.organization_memberships;
 create policy "Members can read organization memberships" on public.organization_memberships for select to authenticated using (public.is_org_member(organization_id));
+-- Membership reads are tenant-scoped. Writes go through guarded RPCs below,
+-- preventing an administrator from granting themselves or others owner privileges.
 drop policy if exists "Owners and admins can manage memberships" on public.organization_memberships;
-create policy "Owners and admins can manage memberships" on public.organization_memberships for all to authenticated
-using (public.has_org_role(organization_id, array['owner','admin']))
-with check (public.has_org_role(organization_id, array['owner','admin']));
+
+create or replace function public.set_org_member(target_org uuid, target_user uuid, target_role text)
+returns void language plpgsql security definer set search_path = public
+as $
+declare caller_role text;
+begin
+  select role into caller_role from public.organization_memberships
+  where organization_id = target_org and user_id = auth.uid();
+  if caller_role is null or caller_role not in ('owner','admin') then
+    raise exception 'Insufficient organization permissions';
+  end if;
+  if target_role not in ('admin','legal_advisor','employee','auditor') then
+    raise exception 'Invalid assignable role';
+  end if;
+  if caller_role = 'admin' and target_role = 'admin' then
+    raise exception 'Only an owner can grant administrator access';
+  end if;
+  insert into public.organization_memberships(organization_id,user_id,role)
+  values (target_org,target_user,target_role)
+  on conflict (organization_id,user_id) do update set role = excluded.role;
+end;
+$;
+revoke all on function public.set_org_member(uuid,uuid,text) from public;
+grant execute on function public.set_org_member(uuid,uuid,text) to authenticated;
+
+create or replace function public.remove_org_member(target_org uuid, target_user uuid)
+returns void language plpgsql security definer set search_path = public
+as $
+declare caller_role text;
+declare target_role text;
+begin
+  select role into caller_role from public.organization_memberships
+  where organization_id = target_org and user_id = auth.uid();
+  select role into target_role from public.organization_memberships
+  where organization_id = target_org and user_id = target_user;
+  if caller_role is null or caller_role not in ('owner','admin') then
+    raise exception 'Insufficient organization permissions';
+  end if;
+  if target_role = 'owner' then raise exception 'Owner membership cannot be removed through this operation'; end if;
+  if caller_role = 'admin' and target_role = 'admin' then
+    raise exception 'Only an owner can remove an administrator';
+  end if;
+  delete from public.organization_memberships
+  where organization_id = target_org and user_id = target_user;
+end;
+$;
+revoke all on function public.remove_org_member(uuid,uuid) from public;
+grant execute on function public.remove_org_member(uuid,uuid) to authenticated;
 
 -- Create a private bucket named legal-documents in Supabase Storage.
 -- Object path convention: <organization_uuid>/<user_uuid>/<file_name>.
