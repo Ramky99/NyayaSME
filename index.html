@@ -13,13 +13,13 @@
         extend: {
           colors: {
             brand: {
-              50: '#F4FAF6',
-              100: '#E6F4ED',
-              200: '#C2E5D3',
-              500: '#10B981', // Trust green
-              600: '#059669',
-              700: '#047857',
-              900: '#064E3B',
+              50: '#F2F7F8',
+              100: '#DDECEB',
+              200: '#B8D5D2',
+              500: '#0D8B80', // Nyaya emerald
+              600: '#08766E',
+              700: '#075F59',
+              900: '#102B3F',
             },
             pastel: {
               red: '#FFF5F5',
@@ -77,14 +77,15 @@
   <header class="no-print border-b border-brand-100 bg-white/85 backdrop-blur-md sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('landing')">
-        <div class="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center shadow-md shadow-brand-500/10">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="white" class="w-5 h-5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3m12-6l-3-3m0 0L9 6m3-3v3" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m0 0l3 3m-3-3l3-3" />
+        <div class="w-11 h-11 rounded-xl bg-[#102B3F] flex items-center justify-center shadow-md shadow-slate-900/15">
+          <svg viewBox="0 0 48 48" role="img" aria-label="NyayaSME shield and scales logo" class="w-8 h-8" fill="none">
+            <path d="M24 4 40 10v12c0 10-6.8 17.3-16 22C14.8 39.3 8 32 8 22V10L24 4Z" stroke="#E8F2EF" stroke-width="2.4"/>
+            <path d="M24 12v23M15 17h18M18 17l-5 9h10l-5-9Zm12 0-5 9h10l-5-9Z" stroke="#56C6B2" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M19 36h10" stroke="#E8F2EF" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </div>
         <div>
-          <span class="text-xl font-bold tracking-tight text-brand-900">Nyaya<span class="text-brand-500">SME</span></span>
+          <span class="text-xl font-bold tracking-tight text-[#102B3F]">Nyaya<span class="text-brand-500">SME</span></span>
           <span class="block text-[10px] text-slate-500 font-medium tracking-widest uppercase">न्याय सुरक्षा</span>
         </div>
       </div>
@@ -93,7 +94,7 @@
       <div class="flex items-center gap-4">
         <div class="flex items-center gap-2 bg-brand-100/60 px-3 py-1.5 rounded-lg text-xs font-semibold text-brand-700">
           <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-          MVP Active Mode
+          Secure workspace
         </div>
         
         <button onclick="window.print()" class="flex items-center gap-2 border border-slate-200 hover:border-slate-300 bg-white px-3.5 py-1.5 rounded-lg text-sm text-slate-600 transition-all font-medium shadow-sm active:scale-95">
