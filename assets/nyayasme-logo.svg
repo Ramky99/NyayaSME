@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">NyayaSME logo</title><desc id="desc">Shield with balanced scales representing legal trust and business protection.</desc>
+<rect width="256" height="256" rx="48" fill="#102B3F"/>
+<path d="M128 24 211 55v62c0 55-35 91-83 115-48-24-83-60-83-115V55l83-31Z" fill="none" stroke="#E8F2EF" stroke-width="10" stroke-linejoin="round"/>
+<g fill="none" stroke="#56C6B2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M128 68v117M83 92h90M98 92l-24 43h48L98 92Zm60 0-24 43h48l-24-43Z"/>
+<path d="M103 187h50"/>
+</g></svg>
